@@ -1,4 +1,4 @@
-# [𝗥𝗜𝗽𝗮𝗿𝘁](https://github.com/labrgrupo/RIpart)
+# [𝗥𝗜𝗽𝗮𝗿𝘁]
 
 [Installation](#2-requirements-and-installation) · [Statistical methods](#7-statistical-methods) · [Saved outputs](#12-saved-outputs)
 
