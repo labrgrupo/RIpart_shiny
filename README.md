@@ -1,4 +1,4 @@
-# [𝗥𝗜𝗽𝗮𝗿𝘁]
+# 𝗥𝗜𝗽𝗮𝗿𝘁 shiny
 
 [Installation](#2-requirements-and-installation) · [Statistical methods](#7-statistical-methods) · [Saved outputs](#12-saved-outputs)
 
