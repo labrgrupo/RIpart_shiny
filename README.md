@@ -66,7 +66,7 @@ If you use RIpart in published work, cite the software and report the version us
 
 ## Version history
 
-**v4.2.10.** The local edition has updated Configuration commands, a blue gradient progress indicator and a completion dialog that flashes the page and offers the HTML download. See [Releases](https://github.com/labrgrupo/RIpart_shiny/releases) for published versions. Record the software version and keep the source data and report to reproduce a run.
+**v4.2.10.** The local edition has updated Configuration commands, a blue gradient progress indicator and a completion dialog that flashes the page and offers the HTML download.
 
 ## Hosted version, documentation, and support
 
