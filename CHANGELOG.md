@@ -1,0 +1,130 @@
+# Changelog
+
+<div align="justify">
+
+Release history for [RIpart Shiny](https://github.com/labrgrupo/RIpart_shiny), the local R/Shiny application for proposing partitions for laboratory reference intervals by age, sex and an optional categorical variable.
+
+## 4.6.10
+
+- Renamed the example-data button to **Load livertests example dataset (reflimR package)** and updated the Portuguese label.
+- Removed the simulated-data option. Note 2 now describes the bundled `livertests` dataset and its 612 records.
+
+### Mobile layout
+
+- Configuration columns stack on narrow screens, and wide tables scroll horizontally. At phone widths, some plot legends may be clipped, and the sex-specific panels remain side by side.
+
+## 4.6.9
+
+- Defined the **permissible bias ratio (BRp)** at its first mention in **Statistical methods**, in English and Portuguese. BRp is the minimum Robust Bias Ratio required for a difference between groups to be considered relevant.
+- Clarified that dynamic programming first finds the lowest-cost eligible segmentation for each candidate number of cuts and then checks the BRp criterion for each pair of adjacent segments.
+
+## 4.6.8
+
+- Made legends reflect the elements drawn in each figure. For example, **Pooled age cut** and **Candidate not retained** appear independently when their corresponding lines are drawn. The same rules apply in Shiny, the HTML report and exported PNGs.
+- Updated the Robust Bias Ratio figure notes to describe proposed separations and bootstrap confidence intervals when they are shown.
+
+## 4.6.7
+
+- Moved the bilingual explanation of outlier removal to **About RIpart**. The **Removed outliers** tab presents the summary table and plot in Shiny and the HTML report.
+
+## 4.6.6
+
+- Limited analysis alerts to unmet requirements that prevent the analysis, a step or a comparison from running. Routine outcomes, such as an automatically selected model or a rejected cut, are documented in the results tabs.
+
+## 4.6.5
+
+- Added alerts during and after analysis to identify unmet requirements. Where applicable, messages show the required minimum, the observed count and the affected step.
+
+## 4.6.4
+
+- Added the **Removed (%)** column and a **Total** row to the outlier summary. Each percentage uses the number of valid results before filtering in that row. The total percentage uses all valid results before filtering.
+
+## 4.6.3
+
+- Standardized the base legend size across figures.
+
+## 4.6.2
+
+- Increased the legend size in the outlier plot.
+
+## 4.6.1
+
+- Changed the outlier limits from **P0.5 and P99.5** to **P0.3 and P99.7**, and updated the table, plot and CSV export accordingly.
+
+## 4.6.0
+
+### Changed
+
+- Fit outlier limits separately by sex when sex is mapped. Otherwise, the selected data are fitted together.
+- Enabled linear quantile regression with at least **500 valid results and two distinct ages**. With at least **1,000 valid results and four distinct ages**, RIpart first attempts a natural cubic spline and falls back to linear quantile regression if the spline fit is invalid.
+
+### Added
+
+- Added the **Removed outliers** tab to Shiny and the HTML report. It includes a summary by sex and final age band and a plot of the fitted limits and excluded results.
+- Added the `Outliers_removed.csv` export with one row per excluded result and its original row number.
+
+## 4.5.5
+
+- Removed the automatic-save path and the list of generated files from the results view.
+
+## 4.5.4
+
+- Moved the warning for a retained cut with borderline support into the **Analysis outcome** row of Table 1.
+
+## 4.5.3
+
+- Expanded the English and Portuguese definitions for the Robust Bias Ratio formulas, including absolute distance from the median and median absolute deviation (MAD).
+- Restored the script's earlier documentation structure, including numbered sections and section separators.
+
+## 4.5.2
+
+- Simplified the manual save confirmation to **Settings saved successfully**.
+
+## 4.5.1
+
+- Fixed age partitioning for datasets with a single sex or group level. The app accepts a single mapped sex and evaluates age partitioning within that group.
+
+## 4.5.0
+
+- Replaced the Tukey outlier filter with age-dependent quantile regression using a natural cubic spline and limits at **P0.5 and P99.5**. Filtering runs once on the original scale, before transformation and resampling.
+- Updated the scatterplots to show all valid results and calculate their displayed P10, P50 and P90 before outlier removal.
+
+## 4.4.7
+
+- Removed manual detector selection and made all four detection methods standard. Consensus requires support from at least two of the four methods.
+
+## 4.3.0
+
+### Added
+
+- Added **Partitioning criterion and relevance** to **About RIpart** in the app and in the standalone HTML report. The section shows the standardized difference criterion based on P10, P50 and P90, the formula for the pooled robust standard deviation, and definitions of all variables.
+- Documented the source of the exploratory BRp multipliers and linked to Fraser et al. (1997) via DOI. The documentation explains that the calculation uses the analysis scale, including the logarithmic scale when selected.
+- Added the actual number of subsamples, the number of results per pooled age subsample, and the total number of results processed across pooled age subsamples to the report's **Configuration** table.
+
+### Changed
+
+- Replaced the free-entry relevance threshold with a **Permissible bias ratio (BRp)** dropdown. The options are **0.375**, **0.250** and **0.125**, with **0.375** selected by default. The selected value is passed as a numeric threshold to the analysis and saved settings. Configuration and calculation tables now identify it as BRp.
+- Set the age grid to one unit and the resampling support window to **±1 unit**, using years, months or days as selected for the input column. The age grid no longer expands its step to fit a maximum of 250 positions. The linked rule for excluding nearby candidates now uses a distance of three age units.
+- Replaced the manual resampling count with an automatic calculation after preprocessing. For (n) usable results, the pooled age subsample size is `m = min(floor(n / 2), 50000)` and the number of subsamples is `B = floor(1300000 / m)`. The pooled age analysis therefore processes up to **1.3 million result instances across its subsamples**. Sex comparisons and within-group age analyses use the same repeat count with their own eligible results.
+- Updated the borderline-support message to direct users to assess the impact on reference limits. Removed the manual resampling setting from the app and saved configuration.
+- Reorganised the **About RIpart** bibliography alphabetically. The updated list contains **14 references** with clickable DOI links that open in a new tab.
+
+### Performance
+
+- Reworked dynamic programming for robust percentile profile segmentation to calculate one column of segment costs at a time. This removes the need to allocate the full square matrix of segment costs.
+- Reduced repeated copying during resampling by storing detected age thresholds by run and combining them once for each method.
+- Restricted age-bin aggregation for likelihood calculations to runs in which the mean-and-variance detector or the tail-proportion detector is active.
+
+### Fixed
+
+- Fixed an English report generation error when the report received an already translated age-unit label. The tolerance window now displays the appropriate unit in English and Portuguese.
+- Fixed clipping of the partitioning formulas in the RStudio Viewer. Both equations are embedded as responsive images with padding in **About RIpart** and in the standalone HTML report.
+
+## 4.2.10
+
+- Updated the **Configuration** commands in the local edition.
+- Added a blue gradient progress indicator and a completion dialog that offers the standalone HTML report for download.
+
+See [GitHub Releases](https://github.com/labrgrupo/RIpart_shiny/releases) for published packages.
+
+</div>
