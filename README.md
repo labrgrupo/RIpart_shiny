@@ -4,7 +4,7 @@
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-0078B4?style=flat)](./LICENSE.txt)
 [![Last commit](https://img.shields.io/github/last-commit/labrgrupo/RIpart_shiny/main?style=flat&label=last%20commit&color=2ea44f)](https://github.com/labrgrupo/RIpart_shiny/commits/main/)
-![Version: 4.6.15](https://img.shields.io/badge/version-4.6.15-0078B4?style=flat)
+[![Version: 4.6.15](https://img.shields.io/badge/version-4.6.15-0078B4?style=flat)](https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.15)
 
 <div align="justify">
 
@@ -18,12 +18,12 @@ RIpart proposes groups for separate laboratory reference interval (RI) estimatio
 
 Install [R](https://cran.r-project.org/) and [RStudio Desktop](https://docs.posit.co/ide/user/download.html).
 
-1. Place the local `app.R` for version 4.6.15 in a folder where you can write files.
+1. Open the [RIpart Shiny v4.6.15 release on GitHub](https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.15). Download the source code ZIP, extract it, and open the folder containing `app.R`. Make sure you can write files in that folder.
 2. Install the application packages from the R console.
 
    ```r
    install.packages(c("shiny", "callr", "shinyjs", "shinythemes", "kableExtra",
-                      "readxl", "rmarkdown", "rpart", "rpart.plot", "base64enc",
+                      "readxl", "rmarkdown", "rpart", "base64enc",
                       "htmltools", "quantreg"))
    ```
 
@@ -32,14 +32,14 @@ Install [R](https://cran.r-project.org/) and [RStudio Desktop](https://docs.posi
 ## Run an analysis
 
 1. In **Configuration**, upload a `.csv`, `.txt`, `.xls`, or `.xlsx` file with one row per result, or select **Load livertests example dataset (reflimR package)**. The embedded dataset contains 612 records with age, sex, group, and results for eight analytes.
-2. Select the result column for one analyte, the age column, and the age unit. Select sex or another grouping variable if applicable. Comparison within age bands uses two groups. Data from a single sex or group can still be analyzed for age partitioning.
+2. Select the result column and choose whether to use its name or enter a custom measurand name. You can also enter the data source, unit of measurement, and sample type. Select the age column and age unit. Select sex or another grouping variable if applicable. Comparison within age bands uses two groups. Data from a single sex or group can still be analyzed for age partitioning.
 3. To compare categories, select a separate column under **Categorical column (optional)**. For example, select an analyzer-model column to compare results across models. You can set a short label for plots and choose whether to include qualifying category splits in the proposed partition and decision tree.
 4. Review the minimum group size, the permissible bias ratio (BRp), and the transformation setting. With the default minimum of **120 results per group**, the analysis requires **360 valid results** after applying the selected data and group settings.
 5. Click **Generate Report**. On completion, review **Proposed partition** or click **Download HTML report**.
 
 | Tab | Contents |
 | --- | --- |
-| **Proposed partition** | Final groups, descriptive statistics, and a decision tree. |
+| **Proposed partition** | Table 2 lists the proposed groups and their descriptive statistics. Figure 1 shows the same numbered groups in a single tree and highlights overlapping groups in amber. |
 | **Age: consensus between methods** | Candidate age thresholds, support by method, and decisions for pooled data and eligible subgroups. |
 | **Sex: consensus between methods** | Evidence for separating the two groups within each age band. |
 | **Categorical data** | Pairwise comparisons, recommendations within the resulting partitions, descriptive statistics, and kernel density plots where available. |
@@ -59,7 +59,8 @@ A successful export replaces the files from the previous RIpart run in the app's
 
 | Folder or file | Contents |
 | --- | --- |
-| `Outputs/Figures/` | PNG figures at 600 DPI. |
+| `Outputs/Figures/` | PNG figures at 600 dpi. Very tall partition trees are saved as a single SVG file. |
+| `Outputs/Partition_data/` | One CSV per numbered group in Table 2 (e.g., `RIpart_RBC_Group_01.csv`). Each file retains all original columns, including any identifiers, and preserves the original row order. Shared results appear once in each applicable file. |
 | `Outputs/Spreadsheets/` | Numbered CSV tables, `*_Data_used.csv` with the retained records, and `*_Outliers_removed.csv` with the excluded records. |
 | `Outputs/Report_HTML/` | Standalone HTML report with embedded tables and figures and a **Configuration** tab documenting the settings used. |
 | `Outputs/saved_params.Rds` | Input selections and analysis settings. |
@@ -84,7 +85,7 @@ If no valid limits can be fitted, the analysis retains the group's valid records
 
 1. **Age.** RIpart searches for age thresholds across all analyzed results.
 2. **Sex or another two-level grouping variable.** RIpart compares the two groups within each pooled age band when both meet the minimum sample size. Adjacent bands that support separation are joined into a region. Within each region, age thresholds are reassessed separately for each group with at least twice the minimum sample size.
-3. **Optional categorical variable.** RIpart compares eligible categories pairwise within each resulting partition. A category is eligible when it meets the minimum sample size. RIpart recommends a full split when every observed category is eligible and every pair has an estimable effect and meets the separation criteria. If at least one pair supports separation and the full-split criteria are unmet, the app flags the supported pairs for review. When **Include category in the proposed partition and decision tree** is enabled, full category splits can be incorporated into the consolidated table and tree within the 30-group limit.
+3. **Optional categorical variable.** RIpart compares up to 30 categories in pairs within each age and sex group. Each category in a comparison must meet the minimum sample size. When **Include category in the proposed partition and decision tree** is enabled, Table 2 and Figure 1 reflect the pairwise decisions. If no pair requires separation, the categories remain pooled. Otherwise, RIpart groups categories together only when each pair in the group has an estimable effect and a **Do not separate** decision. A category can belong to more than one group. Each shared result counts once in the overall total.
 
 ### Statistical methods
 
@@ -109,11 +110,11 @@ For sex and category pairs, the tables show the Robust Bias Ratio and its **95% 
 
 If you use RIpart in published work, cite the software and report the version used.
 
-> Dias, A. C. *RIpart Shiny — Reference Interval Partitioning* (version 4.6.10) [R Shiny software]. Grupo Lab R. [https://github.com/labrgrupo/RIpart_shiny](https://github.com/labrgrupo/RIpart_shiny)
+> Dias, A. C. *RIpart Shiny — Reference Interval Partitioning* (version 4.6.15) [R Shiny software]. Grupo Lab R. [https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.15](https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.15)
 
 ## Version history
 
-See the [changelog](./CHANGELOG.md) for changes by version.
+[View release v4.6.15 on GitHub](https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.15) or see the [changelog](./CHANGELOG.md) for changes by version.
 
 ## Documentation and support
 
