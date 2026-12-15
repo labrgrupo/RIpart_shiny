@@ -4,7 +4,7 @@
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-0078B4?style=flat)](./LICENSE.txt)
 [![Last commit](https://img.shields.io/github/last-commit/labrgrupo/RIpart_shiny/main?style=flat&label=last%20commit&color=2ea44f)](https://github.com/labrgrupo/RIpart_shiny/commits/main/)
-[![Version: 4.6.15](https://img.shields.io/badge/version-4.6.15-0078B4?style=flat)](https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.15)
+[![Version: 4.6.16](https://img.shields.io/badge/version-4.6.16-0078B4?style=flat)](https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.16)
 
 <div align="justify">
 
@@ -18,7 +18,7 @@ RIpart proposes groups for separate laboratory reference interval (RI) estimatio
 
 Install [R](https://cran.r-project.org/) and [RStudio Desktop](https://docs.posit.co/ide/user/download.html).
 
-1. Open the [RIpart Shiny v4.6.15 release on GitHub](https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.15). Download the source code ZIP, extract it, and open the folder containing `app.R`. Make sure you can write files in that folder.
+1. Open the [RIpart Shiny v4.6.16 release on GitHub](https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.16). Download the source code ZIP, extract it, and open the folder containing `app.R`. Make sure you can write files in that folder.
 2. Install the application packages from the R console.
 
    ```r
