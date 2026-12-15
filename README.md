@@ -110,11 +110,11 @@ For sex and category pairs, the tables show the Robust Bias Ratio and its **95% 
 
 If you use RIpart in published work, cite the software and report the version used.
 
-> Dias, A. C. *RIpart Shiny — Reference Interval Partitioning* (version 4.6.15) [R Shiny software]. Grupo Lab R. [https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.15](https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.15)
+> Dias, A. C. *RIpart Shiny — Reference Interval Partitioning* (version 4.6.16) [R Shiny software]. Grupo Lab R. [https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.16](https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.15)
 
 ## Version history
 
-[View release v4.6.15 on GitHub](https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.15) or see the [changelog](./CHANGELOG.md) for changes by version.
+[View release v4.6.16 on GitHub](https://github.com/labrgrupo/RIpart_shiny/releases/tag/v4.6.16) or see the [changelog](./CHANGELOG.md) for changes by version.
 
 ## Documentation and support
 
